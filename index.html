@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution Gadget - Tech Accessories</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Evolution<span>Gadget</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#pulse-picks">Pulse Picks</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <button class="icon-btn" id="search-toggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn" id="language-toggle">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button class="icon-btn" id="dark-mode-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Where Technology <span>Touches</span> the Heart</h1>
+                <p class="poetic-caption">যেখানে প্রযুক্তি ছুঁয়ে যায় হৃদয়</p>
+                <p>Discover premium tech accessories from leading brands like Apple, Samsung, Anker, and Baseus. Elevate your digital lifestyle with our curated collection.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn">Shop Now</a>
+                    <a href="#about" class="btn btn-secondary">Our Story</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" alt="Tech Accessories">
+        </div>
+        
+        <div class="floating-products"></div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Explore our premium selection of tech accessories</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Us</h2>
+                <p>We're committed to delivering the best experience</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Genuine</h3>
+                    <p>All products are authentic and come with warranty</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick and reliable shipping across Bangladesh</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Dedicated customer service team ready to help</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free return policy for your peace of mind</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pulse Picks Section -->
+    <section id="pulse-picks" class="pulse-picks">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pulse Picks</h2>
+                <p>AI-recommended bundles just for you</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">Bundle</span>
+                    <img src="https://images.unsplash.com/photo-1606220588911-4a9b7d0c7cb6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Charging Bundle" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Chargers • Apple</div>
+                        <h3 class="product-title">Ultimate Charging Bundle</h3>
+                        <div class="product-price">
+                            <span class="current-price">$79.99</span>
+                            <span class="original-price">$99.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn">♡</button>
+                            <button class="action-btn">👁</button>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <span class="product-badge">Bundle</span>
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Audio Bundle" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Headphones • Apple</div>
+                        <h3 class="product-title">Premium Audio Bundle</h3>
+                        <div class="product-price">
+                            <span class="current-price">$299.99</span>
+                            <span class="original-price">$349.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn">♡</button>
+                            <button class="action-btn">👁</button>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tech Insights</h2>
+                <p>Stories, tips, and comparisons from our experts</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Tech Blog" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Guide</div>
+                        <h3 class="product-title">Choosing the Right Charger</h3>
+                        <p>Everything you need to know about fast charging technology...</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Tech Blog" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Comparison</div>
+                        <h3 class="product-title">Anker vs Baseus</h3>
+                        <p>Which brand offers better value for your money?</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Tech Blog" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Poetry</div>
+                        <h3 class="product-title">যেখানে প্রযুক্তি ছুঁয়ে যায় হৃদয়</h3>
+                        <p>A poetic reflection on our relationship with technology...</p>
+                        <a href="#" class="btn" style="margin-top: 15px;">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="pulse-picks">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Evolution Story</h2>
+                <p>From Evolution Gadget to TechPulse BD</p>
+            </div>
+            
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                    What began as a small passion project in Dhaka has evolved into Bangladesh's premier destination for premium tech accessories. Our journey reflects our commitment to bringing cutting-edge technology closer to every tech enthusiast.
+                </p>
+                <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                    "যেখানে প্রযুক্তি ছুঁয়ে যায় হৃদয়" - Where technology touches the heart. This isn't just our tagline; it's our philosophy. We believe technology should enhance human experiences, not complicate them.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 40px;">
+                    <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: var(--shadow); flex: 1; min-width: 250px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Our Mission</h3>
+                        <p>To democratize access to premium tech accessories and empower every individual with tools that enhance their digital lifestyle.</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: var(--shadow); flex: 1; min-width: 250px;">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Our Vision</h3>
+                        <p>To become South Asia's most trusted tech accessory brand by 2027, known for innovation, quality, and exceptional customer experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Evolution Gadget</h3>
+                    <p style="color: #b2bec3; margin-bottom: 20px;">Premium tech accessories for the modern lifestyle. Authenticated products with warranty.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Bundles</a></li>
+                        <li><a href="#">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</li>
+                        <li><i class="fas fa-phone"></i> +880 1234-567890</li>
+                        <li><i class="fas fa-envelope"></i> hello@evolutiongadget.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Evolution Gadget. All rights reserved. | "যেখানে প্রযুক্তি ছুঁয়ে যায় হৃদয়"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">×</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    
+    <script src="scripts/main.js"></script>
+    <script src="scripts/cart.js"></script>
+</body>
+</html>

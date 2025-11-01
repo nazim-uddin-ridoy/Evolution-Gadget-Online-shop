@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management - TechPulse BD Admin</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/admin.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css">
+</head>
+<body data-theme="light">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="/images/logo.png" alt="TechPulse BD" class="logo">
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <span class="toggle-icon"></span>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="/admin" class="menu-item">
+                    <i class="icon-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/admin/products" class="menu-item active">
+                    <i class="icon-products"></i>
+                    <span>Products</span>
+                </a>
+                <a href="/admin/orders" class="menu-item">
+                    <i class="icon-orders"></i>
+                    <span>Orders</span>
+                </a>
+                <!-- Other menu items remain the same -->
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-title">
+                    <h1>Product Management</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="addProductBtn" class="btn btn-primary">
+                        <i class="icon-plus"></i> Add New Product
+                    </button>
+                </div>
+            </header>
+
+            <!-- Product Filters -->
+            <div class="filters-section">
+                <div class="filter-group">
+                    <input type="text" id="searchProduct" placeholder="Search products...">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                    <select id="brandFilter">
+                        <option value="">All Brands</option>
+                    </select>
+                    <select id="stockFilter">
+                        <option value="">All Stock Status</option>
+                        <option value="in">In Stock</option>
+                        <option value="low">Low Stock</option>
+                        <option value="out">Out of Stock</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid">
+                <!-- Products will be populated here via JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="prevPage" class="btn btn-outline">Previous</button>
+                <span id="pageInfo">Page 1 of 1</span>
+                <button id="nextPage" class="btn btn-outline">Next</button>
+            </div>
+        </main>
+
+        <!-- Add/Edit Product Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add New Product</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="productForm">
+                        <!-- Basic Info -->
+                        <div class="form-section">
+                            <h3>Basic Information</h3>
+                            <div class="form-group">
+                                <label>Product Name (English)</label>
+                                <input type="text" name="name.en" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Product Name (Bangla)</label>
+                                <input type="text" name="name.bn" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select name="category" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Brand</label>
+                                    <select name="brand" required></select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="form-section">
+                            <h3>Pricing</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Regular Price</label>
+                                    <input type="number" name="price.regular" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Sale Price</label>
+                                    <input type="number" name="price.sale">
+                                </div>
+                                <div class="form-group">
+                                    <label>Sale End Date</label>
+                                    <input type="date" name="price.saleEnds">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inventory -->
+                        <div class="form-section">
+                            <h3>Inventory</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Stock Quantity</label>
+                                    <input type="number" name="stock" required min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>SKU</label>
+                                    <input type="text" name="sku">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-section">
+                            <h3>Description</h3>
+                            <div class="form-group">
+                                <label>Description (English)</label>
+                                <textarea name="description.en" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Description (Bangla)</label>
+                                <textarea name="description.bn" rows="4" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Specifications -->
+                        <div class="form-section">
+                            <h3>Specifications</h3>
+                            <div id="specificationsContainer">
+                                <!-- Specification fields will be added here -->
+                            </div>
+                            <button type="button" id="addSpecBtn" class="btn btn-outline">
+                                Add Specification
+                            </button>
+                        </div>
+
+                        <!-- Images -->
+                        <div class="form-section">
+                            <h3>Product Images</h3>
+                            <div class="image-upload-container">
+                                <div class="image-preview-grid" id="imagePreview"></div>
+                                <input type="file" id="productImages" multiple accept="image/*" style="display: none;">
+                                <button type="button" id="uploadImagesBtn" class="btn btn-outline">
+                                    Upload Images
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Save Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+    <script src="/scripts/admin/products.js"></script>
+</body>
+</html>

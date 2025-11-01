@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirPods Pro - Evolution Gadget</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Evolution<span>Gadget</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="index.html#pulse-picks">Pulse Picks</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <button class="icon-btn" id="search-toggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn" id="language-toggle">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button class="icon-btn" id="dark-mode-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn cart-toggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail -->
+    <section style="padding: 120px 0 60px;">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: 40px;">
+                <!-- Product Images -->
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="background: white; border-radius: 15px; padding: 20px; box-shadow: var(--shadow);">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&q=80" alt="AirPods Pro" style="width: 100%; border-radius: 10px;">
+                    </div>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="AirPods Pro" style="width: 80px; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="AirPods Pro" style="width: 80px; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&q=80" alt="AirPods Pro" style="width: 80px; border-radius: 8px; cursor: pointer; border: 2px solid transparent;">
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: var(--shadow);">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h1 style="margin: 0 0 10px 0;">AirPods Pro</h1>
+                                <p style="color: var(--gray); margin: 0 0 20px 0;">Apple's premium wireless earbuds with active noise cancellation</p>
+                            </div>
+                            <span class="product-badge">New</span>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                            <div style="display: flex; color: #fdcb6e; font-size: 1.2rem;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span style="margin-left: 10px; color: var(--gray);">4.7 (128 Reviews)</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <div class="product-price">
+                                <span class="current-price" style="font-size: 2rem;">$249.99</span>
+                                <span class="original-price" style="font-size: 1.5rem;">$299.99</span>
+                            </div>
+                            <p style="color: var(--success); font-weight: 500; margin-top: 5px;">You Save $50.00 (17%)</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <h3 style="margin: 0 0 15px 0;">Key Features</h3>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px; margin-top: 4px;"></i>
+                                    <span>Active Noise Cancellation for immersive sound</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px; margin-top: 4px;"></i>
+                                    <span>Transparency mode to hear your surroundings</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px; margin-top: 4px;"></i>
+                                    <span>Spatial audio with dynamic head tracking</span>
+                                </li>
+                                <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px; margin-top: 4px;"></i>
+                                    <span>Sweat and water resistant (IPX4)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div style="margin-bottom: 25px;">
+                            <h3 style="margin: 0 0 15px 0;">Availability</h3>
+                            <div style="display: flex; align-items: center;">
+                                <i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i>
+                                <span>In Stock (Only 5 left!)</span>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                            <div style="display: flex; border: 1px solid #ddd; border-radius: 30px; overflow: hidden;">
+                                <button style="width: 40px; height: 40px; border: none; background: #f1f1f1; cursor: pointer;">-</button>
+                                <span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">1</span>
+                                <button style="width: 40px; height: 40px; border: none; background: #f1f1f1; cursor: pointer;">+</button>
+                            </div>
+                            <button class="add-to-cart" style="flex: 1;">Add to Cart</button>
+                            <button class="action-btn" style="width: 40px; height: 40px;"><i class="fas fa-heart"></i></button>
+                        </div>
+                        
+                        <div style="border-top: 1px solid #eee; padding-top: 20px;">
+                            <h3 style="margin: 0 0 15px 0;">Category & Tags</h3>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <span style="background: #f1f1f1; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Headphones</span>
+                                <span style="background: #f1f1f1; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Apple</span>
+                                <span style="background: #f1f1f1; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Wireless</span>
+                                <span style="background: #f1f1f1; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">Noise Cancelling</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Description & Reviews -->
+    <section style="padding: 40px 0;">
+        <div class="container">
+            <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 40px;">
+                <h2 style="margin: 0 0 20px 0;">Product Description</h2>
+                <p style="margin-bottom: 20px;">AirPods Pro offer a more immersive listening experience with Active Noise Cancellation. They adapt to the shape of your ear for a customizable fit that stays comfortable all day. Just like AirPods, AirPods Pro connect magically to your iPhone, Apple Watch, iPad, and Mac. And they're ready to use right out of the case.</p>
+                
+                <p style="margin-bottom: 20px;">With an internal processor that powers features like Active Noise Cancellation, Transparency mode, and Spatial Audio, the custom-built H1 chip delivers exceptionally low audio latency. An even more powerful force field of personalized spatial audio with dynamic head tracking places sounds all around you.</p>
+                
+                <h3 style="margin: 30px 0 20px 0;">What's in the Box</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px; margin-top: 4px;"></i>
+                        <span>AirPods Pro</span>
+                    </li>
+                    <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px; margin-top: 4px;"></i>
+                        <span>Wireless Charging Case</span>
+                    </li>
+                    <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px; margin-top: 4px;"></i>
+                        <span>Three pairs of silicone ear tips (small, medium, large)</span>
+                    </li>
+                    <li style="margin-bottom: 10px; display: flex; align-items: flex-start;">
+                        <i class="fas fa-check-circle" style="color: var(--primary); margin-right: 10px; margin-top: 4px;"></i>
+                        <span>Lightning to USB-C Cable</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: var(--shadow);">
+                <h2 style="margin: 0 0 20px 0;">Customer Reviews</h2>
+                
+                <div style="display: flex; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <div style="margin-right: 20px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">JD</div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <h4 style="margin: 0;">John Doe</h4>
+                            <div style="display: flex; color: #fdcb6e;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p style="margin: 0 0 10px 0; color: var(--gray);">2 days ago</p>
+                        <p style="margin: 0;">These are absolutely fantastic! The noise cancellation is incredible and the sound quality is top-notch. Worth every penny.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                    <div style="margin-right: 20px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">SR</div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <h4 style="margin: 0;">Sarah Rahman</h4>
+                            <div style="display: flex; color: #fdcb6e;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <p style="margin: 0 0 10px 0; color: var(--gray);">1 week ago</p>
+                        <p style="margin: 0;">বাংলাদেশের জন্য খুব ভালো পণ্য। শব্দের গুণ এবং কম্পন খুব ভালো। প্রতিদিন ব্যবহার করছি এবং খুব সন্তুষ্ট।</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex;">
+                    <div style="margin-right: 20px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">MA</div>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <h4 style="margin: 0;">Mike Ahmed</h4>
+                            <div style="display: flex; color: #fdcb6e;">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <p style="margin: 0 0 10px 0; color: var(--gray);">3 weeks ago</p>
+                        <p style="margin: 0;">Great sound quality and battery life. The noise cancellation works well in most environments. My only complaint is that they can be a bit uncomfortable after extended use.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section style="padding: 40px 0 80px;">
+        <div class="container">
+            <div class="section-title">
+                <h2>You May Also Like</h2>
+                <p>Discover more premium tech accessories</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">Sale</span>
+                    <img src="https://images.unsplash.com/photo-1606220588911-4a9b7d0c7cb6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Samsung Charger" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Chargers • Samsung</div>
+                        <h3 class="product-title">Samsung Fast Charger</h3>
+                        <div class="product-price">
+                            <span class="current-price">$29.99</span>
+                            <span class="original-price">$39.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn">♡</button>
+                            <button class="action-btn">👁</button>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <span class="product-badge">Hot</span>
+                    <img src="https://images.unsplash.com/photo-1602080858428-57174f943117?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Anker Power Bank" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Accessories • Anker</div>
+                        <h3 class="product-title">Anker Power Bank</h3>
+                        <div class="product-price">
+                            <span class="current-price">$39.99</span>
+                            <span class="original-price">$49.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn">♡</button>
+                            <button class="action-btn">👁</button>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" alt="Sony Headphones" class="product-image">
+                    <div class="product-info">
+                        <div class="product-category">Headphones • Sony</div>
+                        <h3 class="product-title">Sony Noise Cancelling</h3>
+                        <div class="product-price">
+                            <span class="current-price">$199.99</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn">♡</button>
+                            <button class="action-btn">👁</button>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Evolution Gadget</h3>
+                    <p style="color: #b2bec3; margin-bottom: 20px;">Premium tech accessories for the modern lifestyle. Authenticated products with warranty.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html#products">All Products</a></li>
+                        <li><a href="index.html#products">New Arrivals</a></li>
+                        <li><a href="index.html#products">Best Sellers</a></li>
+                        <li><a href="index.html#pulse-picks">Bundles</a></li>
+                        <li><a href="index.html#products">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Warranty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</li>
+                        <li><i class="fas fa-phone"></i> +880 1234-567890</li>
+                        <li><i class="fas fa-envelope"></i> hello@evolutiongadget.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Evolution Gadget. All rights reserved. | "যেখানে প্রযুক্তি ছুঁয়ে যায় হৃদয়"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart -->
+    <div class="cart">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">×</button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/cart.js"></script>
+</body>
+</html>

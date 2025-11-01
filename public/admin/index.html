@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPulse BD - Admin Dashboard</title>
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body data-theme="light">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="/images/logo.png" alt="TechPulse BD" class="logo">
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <span class="toggle-icon"></span>
+                </button>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="/admin" class="menu-item active">
+                    <i class="icon-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/admin/orders" class="menu-item">
+                    <i class="icon-orders"></i>
+                    <span>Orders</span>
+                    <span class="badge" id="pendingOrders">0</span>
+                </a>
+                <a href="/admin/products" class="menu-item">
+                    <i class="icon-products"></i>
+                    <span>Products</span>
+                </a>
+                <a href="/admin/customers" class="menu-item">
+                    <i class="icon-customers"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="/admin/analytics" class="menu-item">
+                    <i class="icon-analytics"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="/admin/inventory" class="menu-item">
+                    <i class="icon-inventory"></i>
+                    <span>Inventory</span>
+                    <span class="badge warning" id="lowStock">0</span>
+                </a>
+                <a href="/admin/marketing" class="menu-item">
+                    <i class="icon-marketing"></i>
+                    <span>Marketing</span>
+                </a>
+                <a href="/admin/settings" class="menu-item">
+                    <i class="icon-settings"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Top Header -->
+            <header class="admin-header">
+                <div class="header-search">
+                    <input type="search" placeholder="Search..." id="adminSearch">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="icon-notification"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="theme-toggle">
+                        <button id="themeToggle">
+                            <i class="icon-theme"></i>
+                        </button>
+                    </div>
+                    <div class="admin-profile">
+                        <img src="/images/admin-avatar.jpg" alt="Admin" class="avatar">
+                        <div class="profile-info">
+                            <span class="name">Admin Name</span>
+                            <span class="role">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon sales">
+                            <i class="icon-sales"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Sales</h3>
+                            <p class="stat-value">৳<span id="totalSales">0</span></p>
+                            <span class="stat-change positive">+12.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orders">
+                            <i class="icon-orders"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Orders</h3>
+                            <p class="stat-value"><span id="totalOrders">0</span></p>
+                            <span class="stat-change positive">+5.2%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon customers">
+                            <i class="icon-customers"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Customers</h3>
+                            <p class="stat-value"><span id="totalCustomers">0</span></p>
+                            <span class="stat-change positive">+8.7%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="icon-revenue"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Revenue</h3>
+                            <p class="stat-value">৳<span id="monthlyRevenue">0</span></p>
+                            <span class="stat-change negative">-2.3%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <!-- Sales Overview -->
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3>Sales Overview</h3>
+                            <div class="chart-actions">
+                                <select id="salesPeriod">
+                                    <option value="7">Last 7 Days</option>
+                                    <option value="30">Last 30 Days</option>
+                                    <option value="90">Last 90 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="salesChart" class="chart-container"></div>
+                    </div>
+
+                    <!-- Top Products -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Top Products</h3>
+                            <button class="more-btn">View All</button>
+                        </div>
+                        <div id="topProductsChart" class="chart-container"></div>
+                    </div>
+
+                    <!-- Customer Demographics -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Customer Demographics</h3>
+                        </div>
+                        <div id="demographicsChart" class="chart-container"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <div class="section-header">
+                        <h3>Recent Activity</h3>
+                        <button class="more-btn">View All</button>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Activity items will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn" data-action="add-product">
+                        <i class="icon-add"></i>
+                        Add Product
+                    </button>
+                    <button class="action-btn" data-action="create-promotion">
+                        <i class="icon-promotion"></i>
+                        Create Promotion
+                    </button>
+                    <button class="action-btn" data-action="view-reports">
+                        <i class="icon-report"></i>
+                        View Reports
+                    </button>
+                    <button class="action-btn" data-action="manage-inventory">
+                        <i class="icon-inventory"></i>
+                        Manage Inventory
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="panel-header">
+            <h3>Notifications</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="notification-list">
+            <!-- Notifications will be dynamically added here -->
+        </div>
+    </div>
+
+    <script src="/scripts/admin/dashboard.js"></script>
+    <script src="/scripts/admin/charts.js"></script>
+</body>
+</html>

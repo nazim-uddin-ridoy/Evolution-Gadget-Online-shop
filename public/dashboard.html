@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Dashboard Demo</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        .widget {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 5px;
+        }
+        .notification {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .new {
+            background: #e7f5ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dynamic Dashboard Demo</h1>
+    
+    <div id="notifications">
+        <h2>Real-time Notifications</h2>
+        <div id="notificationList"></div>
+    </div>
+
+    <div id="dashboard">
+        <h2>Dashboard Widgets</h2>
+        <div id="widgetContainer"></div>
+    </div>
+
+    <script>
+        const socket = io('http://localhost:3000');
+        let token = localStorage.getItem('token');
+
+        // Socket.io event handlers
+        socket.on('connect', () => {
+            console.log('Connected to server');
+        });
+
+        socket.on('new_notification', (notification) => {
+            addNotification(notification, true);
+        });
+
+        socket.on('price_updated', (data) => {
+            console.log('Price updated:', data);
+            updateProductPrice(data);
+        });
+
+        socket.on('inventory_updated', (data) => {
+            console.log('Inventory updated:', data);
+            updateInventory(data);
+        });
+
+        // Helper functions
+        function addNotification(notification, isNew = false) {
+            const container = document.getElementById('notificationList');
+            const div = document.createElement('div');
+            div.className = `notification ${isNew ? 'new' : ''}`;
+            div.textContent = notification.message;
+            container.insertBefore(div, container.firstChild);
+        }
+
+        function updateProductPrice(data) {
+            const priceElements = document.querySelectorAll(`[data-product-id="${data.productId}"] .price`);
+            priceElements.forEach(element => {
+                element.textContent = `$${data.newPrice.toFixed(2)}`;
+                element.classList.add('updated');
+                setTimeout(() => element.classList.remove('updated'), 2000);
+            });
+        }
+
+        function updateInventory(data) {
+            const stockElements = document.querySelectorAll(`[data-product-id="${data.productId}"] .stock`);
+            stockElements.forEach(element => {
+                element.textContent = `Stock: ${data.newQuantity}`;
+                element.classList.add('updated');
+                setTimeout(() => element.classList.remove('updated'), 2000);
+            });
+        }
+
+        // Fetch and render dashboard widgets
+        async function loadDashboard() {
+            try {
+                const response = await fetch('http://localhost:3000/api/dashboard/widgets', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    renderWidgets(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        function renderWidgets(widgets) {
+            const container = document.getElementById('widgetContainer');
+            container.innerHTML = '';
+
+            widgets.forEach(widget => {
+                const widgetElement = document.createElement('div');
+                widgetElement.className = 'widget';
+                widgetElement.innerHTML = `
+                    <h3>${widget.title}</h3>
+                    <div class="widget-content" id="${widget.id}">
+                        ${renderWidgetContent(widget)}
+                    </div>
+                `;
+                container.appendChild(widgetElement);
+            });
+        }
+
+        function renderWidgetContent(widget) {
+            switch (widget.type) {
+                case 'chart':
+                    return `<canvas id="chart_${widget.id}"></canvas>`;
+                case 'list':
+                    return widget.data.map(item => `
+                        <div class="list-item">
+                            <strong>${item.title}</strong>: ${item.value}
+                        </div>
+                    `).join('');
+                case 'table':
+                    return `
+                        <table>
+                            <thead>
+                                <tr>
+                                    ${Object.keys(widget.data[0] || {}).map(key => 
+                                        `<th>${key}</th>`
+                                    ).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${widget.data.map(row => `
+                                    <tr>
+                                        ${Object.values(row).map(value => 
+                                            `<td>${value}</td>`
+                                        ).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                default:
+                    return `<div>${JSON.stringify(widget.data)}</div>`;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>
